@@ -11,9 +11,13 @@ import jakarta.transaction.Transactional;
 public class ReporteService {
     @Inject
     private ReporteRepositoryImpl reporteRepositoryImpl;
-
+@TiempoEjecucion
     public void guardar(Reporte reporte) {
-        reporte.persist();
+        String nombreHilo = Thread.currentThread().getName();
+        System.out.println("nombre hilo Reportse Service" + nombreHilo);
+        System.out.println("ID:" + Thread.currentThread().threadId());
+
+       // reporte.persist();
     }
 
     public Reporte buscarPorId(Integer id) {
