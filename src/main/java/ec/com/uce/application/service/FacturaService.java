@@ -51,7 +51,7 @@ public class FacturaService {
         mail.setDestinatario("destinatario");
         mail.setRemitente("remitente");
         mail.setFechaEnvio(LocalDate.now());
-       // this.mailService.guardar(mail);
+        this.mailService.guardar(mail);
 
         // Si necesito una consulta JPQL usar el this
         // this.facturaRepositoryImpl.persist(factura);

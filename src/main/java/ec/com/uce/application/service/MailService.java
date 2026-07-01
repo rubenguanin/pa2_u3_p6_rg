@@ -11,14 +11,14 @@ import jakarta.transaction.Transactional;
 public class MailService {
     @Inject
     private MailRepositoryImpl mailRepositoryImpl;
-@TiempoEjecucion
+
+    @TiempoEjecucion
     public void guardar(Mail mail) {
         String nombreHilo = Thread.currentThread().getName();
-            System.out.println("nombre hilo MailService" + nombreHilo);
-                    System.out.println("ID:" + Thread.currentThread().threadId());
+        System.out.println("nombre hilo MailService" + nombreHilo);
+        System.out.println("ID:" + Thread.currentThread().threadId());
 
-
-        //mail.persist();
+        this.mailRepositoryImpl.persist(mail);
     }
 
     public Mail buscarPorId(Integer id) {
