@@ -17,7 +17,7 @@ public class ReporteService {
         System.out.println("nombre hilo Reportse Service" + nombreHilo);
         System.out.println("ID:" + Thread.currentThread().threadId());
 
-       // reporte.persist();
+        this.reporteRepositoryImpl.persist(reporte);
     }
 
     public Reporte buscarPorId(Integer id) {
