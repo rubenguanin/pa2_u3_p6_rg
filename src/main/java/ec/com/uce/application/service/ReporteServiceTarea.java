@@ -1,19 +1,44 @@
 package ec.com.uce.application.service;
 
 import ec.com.uce.domain.model.Reporte;
+import jakarta.enterprise.context.Dependent;
 import jakarta.inject.Inject;
+@Dependent
 
 public class ReporteServiceTarea implements Runnable {
 
-   // @Inject
+    @Inject
     private ReporteService reporteService;
 
     private Reporte reporte;
 
-    public ReporteServiceTarea(Reporte reporte, ReporteService reporteService) {
-        this.reporte = reporte;
+     
+
+    
+
+    public ReporteService getReporteService() {
+        return reporteService;
+    }
+
+
+
+    public void setReporteService(ReporteService reporteService) {
         this.reporteService = reporteService;
     }
+
+
+
+    public Reporte getReporte() {
+        return reporte;
+    }
+
+
+
+    public void setReporte(Reporte reporte) {
+        this.reporte = reporte;
+    }
+
+
 
     @Override
     public void run() {

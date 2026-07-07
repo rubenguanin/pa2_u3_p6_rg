@@ -1,6 +1,7 @@
 package ec.com.uce.application.service;
 
 import java.time.LocalDate;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -26,8 +27,13 @@ public class FacturaServiceParalelo {
     @Inject
     private MailService mailService;
 
+    @Inject
+    private MailServiceTarea mailServiceTarea;
+    @Inject
+    private ReporteServiceTarea reporteServiceTarea;
+
     @TiempoEjecucion
-    public void guardarP(Factura factura) {
+    public void guardarP(Factura factura) throws InterruptedException, ExecutionException {
 
         String nombreHilo = Thread.currentThread().getName();
         System.out.println("nombre hilo Factura" + nombreHilo);
@@ -43,30 +49,28 @@ public class FacturaServiceParalelo {
         repo.setDescripcion("mio");
         repo.setFechaCreacion(LocalDate.now());
         repo.setTitulo("titulo");
-        ReporteServiceTarea reporteTarea = new ReporteServiceTarea(repo, reporteService);
-        Future<?> reporteFuturo = executorService.submit(reporteTarea);
-        // executorService.submit(reporteTarea);
+
+        this.reporteServiceTarea.setReporte(repo);
+        //ReporteServiceTarea reporteTarea = new ReporteServiceTarea(reporteServiceTarea);
+
+        // Future cuando se espera una respuesta
+        Future<?> reporteFuturo = executorService.submit(reporteServiceTarea);
 
         Mail mail = new Mail();
         mail.setAsunto("Factura");
         mail.setDestinatario("destinatario");
         mail.setRemitente("remitente");
         mail.setFechaEnvio(LocalDate.now());
-        MailServiceTarea mailTarea = new MailServiceTarea(mail,mailService);
-        Future<?> mailFuturo = executorService.submit(mailTarea);
-        // executorService.submit(reporteTarea);
+        this.mailServiceTarea.setMail(mail);
+        // MailServiceTarea mailTarea = new MailServiceTarea(mail, mailService);
+        Future<?> mailFuturo = executorService.submit(mailServiceTarea);
 
-        // Cerrar el proceso de ejecucin
-        //executorService.shutdown();
-        try {
-            reporteFuturo.get();
-            mailFuturo.get();
-            Thread.sleep(20000);
+        // siempre usando el future usar el .get para esperara esa respuesta
+        reporteFuturo.get();
+        mailFuturo.get();
 
-        } catch (Exception e) {
-
-        }        executorService.shutdown();
-
+        // Cerrar el proceso de ejecucion
+        executorService.shutdown();
 
     }
 }

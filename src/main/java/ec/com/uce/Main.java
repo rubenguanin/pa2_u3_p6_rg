@@ -3,6 +3,7 @@ package ec.com.uce;
 import java.time.LocalDate;
 
 import ec.com.uce.application.service.FacturaService;
+import ec.com.uce.application.service.FacturaServiceCompletableFuture;
 import ec.com.uce.application.service.FacturaServiceParalelo;
 import ec.com.uce.application.service.MailService;
 import ec.com.uce.application.service.ReporteService;
@@ -23,13 +24,15 @@ public class Main {
         @Inject
         private FacturaServiceParalelo facturaServiceParalelo;
 
-         
+        @Inject
+        private FacturaServiceCompletableFuture completableFuture;
+
         @Override
         public int run(String... args) throws Exception {
 
             String nombreHilo = Thread.currentThread().getName();
             System.out.println("nombre hilo main" + nombreHilo);
-            System.out.println("ID "+ Thread.currentThread().threadId());
+            System.out.println("ID " + Thread.currentThread().threadId());
 
             System.out.println("Prueba nuevo Proyecto");
 
@@ -38,9 +41,8 @@ public class Main {
             factura.setNumero("001-003");
             factura.setRuc("123456789");
 
-            this.facturaServiceParalelo.guardarP(factura);
+            this.completableFuture.guardarP(factura);
 
-            
             return 0;
         }
 
