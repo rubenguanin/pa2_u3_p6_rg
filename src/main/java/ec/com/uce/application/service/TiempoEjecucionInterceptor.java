@@ -14,7 +14,7 @@ public class TiempoEjecucionInterceptor {
 
         long inicio = System.currentTimeMillis();
 
-        try {
+        try {   
             return context.proceed();
         } finally {
             long fin = System.currentTimeMillis();
