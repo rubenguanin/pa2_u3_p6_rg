@@ -30,6 +30,9 @@ public class AuditorInterceptor {
             long tiempo = fin - inicio;
             String metodo = context.getMethod().getName();
             String argumentos = Arrays.toString(context.getParameters());
+            if (argumentos.length() > 255) {
+                argumentos = argumentos.substring(0, 255);
+            }
             System.out.println("Método: " + metodo);
             System.out.println("Argumentos: " + argumentos);
             System.out.println("Tiempo: " + tiempo + " ms");
@@ -39,7 +42,7 @@ public class AuditorInterceptor {
             auditoria.setArgumentos(argumentos);
             auditoria.setFechaHoraEjecucion(LocalDateTime.now());
             auditoria.setTiempoEjecucionMs(tiempo);
-            
+
             auditoriaService.crear(auditoria);
 
         }

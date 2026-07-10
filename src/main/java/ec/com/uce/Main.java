@@ -5,11 +5,13 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import ec.com.uce.application.service.CursoService;
 import ec.com.uce.application.service.FacturaService;
 import ec.com.uce.application.service.FacturaServiceCompletableFuture;
 import ec.com.uce.application.service.FacturaServiceParalelo;
 import ec.com.uce.application.service.MailService;
 import ec.com.uce.application.service.ReporteService;
+import ec.com.uce.domain.model.Curso;
 import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
@@ -25,31 +27,26 @@ public class Main {
     }
 
     public static class App implements QuarkusApplication {
-        @Inject
-        private FacturaServiceParalelo facturaServiceParalelo;
+        
 
         @Inject
-        private FacturaServiceCompletableFuture completableFuture;
-
-        @Inject 
-        private ReporteService reporteService;
+        private CursoService cursoService;
 
         @Override
         public int run(String... args) throws Exception {
 
-            List<Reporte> lista = new ArrayList<>();
-
-            for (int i = 0; i < 10; i++) {
-                Reporte r1 = new Reporte();
-                r1.setTitulo("Mio+i");
-                r1.setDescripcion("mio" + i);
-                r1.setFechaCreacion(null);
-                r1.setAutor("Yo" + i);
-
-                lista.add(r1);
-
+            List<Curso> listaCurso=new ArrayList<>();
+            for (int i =0; i<500;i++){
+                Curso c1= new Curso();
+                c1.setNombre("Prog" +i);
+                c1.setCreditos(2);
+                c1.setDocente("No se");
+                c1.setJornada("Tarde");
+                c1.setModalidad("Presencial");
+                listaCurso.add(c1);
             }
-            this.reporteService.guardarListaReportes(lista);
+
+            cursoService.guardarLsitaCurso(listaCurso);
 
             return 0;
         }
