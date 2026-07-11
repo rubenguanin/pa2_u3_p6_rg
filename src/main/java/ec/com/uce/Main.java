@@ -27,27 +27,36 @@ public class Main {
     }
 
     public static class App implements QuarkusApplication {
-        
+        @Inject
+        private FacturaServiceCompletableFuture completableFuture;
 
         @Inject
         private CursoService cursoService;
 
+        @Inject
+        private ReporteService reporteService;
+
         @Override
         public int run(String... args) throws Exception {
 
-            List<Curso> listaCurso=new ArrayList<>();
-            for (int i =0; i<500;i++){
-                Curso c1= new Curso();
-                c1.setNombre("Prog" +i);
-                c1.setCreditos(2);
-                c1.setDocente("No se");
-                c1.setJornada("Tarde");
-                c1.setModalidad("Presencial");
-                listaCurso.add(c1);
-            }
+            String nombreHilo = Thread.currentThread().getName();
+            System.out.println("nombre hilo main" + nombreHilo);
+            System.out.println("ID " + Thread.currentThread().threadId());
+            List<Reporte> lista = new ArrayList<>();
 
-            cursoService.guardarLsitaCurso(listaCurso);
+            System.out.println("Prueba nuevo Proyecto");
+            for (int i = 0; i < 100000; i++) {
+                Reporte r1 = new Reporte();
+                r1.setTitulo("Mio+i");
+                r1.setDescripcion("mio" + i);
+                r1.setFechaCreacion(null);
+                r1.setAutor("Yo" + i);
+                lista.add(r1);
 
+                 
+             }
+            //this.reporteService.guardarListaReportes(lista);
+            this.reporteService.guardarListaReportesParalelo(lista);
             return 0;
         }
 

@@ -14,26 +14,36 @@ public class ReporteService {
     @Inject
     private ReporteRepositoryImpl reporteRepositoryImpl;
 
-//@TiempoEjecucion
+    // @TiempoEjecucion
     public void guardar(Reporte reporte) {
         String nombreHilo = Thread.currentThread().getName();
         System.out.println("nombre hilo Reportse Service" + nombreHilo);
         System.out.println("ID:" + Thread.currentThread().threadId());
 
-        try {
-            Thread.sleep(3000);
-            
-        } catch (Exception e) {
-         }
+       /*  try {
+            Thread.sleep(2000);
 
-       this.reporteRepositoryImpl.persist(reporte); 
+        } catch (Exception e) {
+        }
+ */
+        this.reporteRepositoryImpl.persist(reporte);
     }
-@Auditor
+
+    @Auditor
     public void guardarListaReportes(List<Reporte> lista) {
-        for (Reporte p : lista){
+        for (Reporte p : lista) {
             this.guardar(p);
 
         }
+
+    }
+
+    @Auditor
+    public void guardarListaReportesParalelo(List<Reporte> lista) {
+        lista.parallelStream().forEach(rep -> {
+            // Aqui programo toda la logica qye quieor que se aplique a cada item
+            this.guardar(rep);
+        });
 
     }
 
