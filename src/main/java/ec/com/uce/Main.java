@@ -36,7 +36,7 @@ public class Main {
         public int run(String... args) throws Exception {
 
             List<Curso> listaCurso=new ArrayList<>();
-            for (int i =0; i<500;i++){
+            for (int i =0; i<500000;i++){
                 Curso c1= new Curso();
                 c1.setNombre("Prog" +i);
                 c1.setCreditos(2);
@@ -47,6 +47,7 @@ public class Main {
             }
 
             cursoService.guardarLsitaCurso(listaCurso);
+            //cursoService.guardarListaCursoParalelo(listaCurso);
 
             return 0;
         }
